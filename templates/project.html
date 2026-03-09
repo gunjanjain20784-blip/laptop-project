@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Laptop Prediction</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f4f4;
+}
+
+.container{
+width:50%;
+margin:auto;
+background:white;
+padding:20px;
+margin-top:40px;
+border-radius:8px;
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin:10px 0;
+}
+
+button{
+padding:10px 20px;
+background:green;
+color:white;
+border:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Laptop Price Prediction</h2>
+
+<form action="/predict" method="post">
+
+<label>Brand</label>
+<input type="text" name="brand" required>
+
+<label>RAM (GB)</label>
+<input type="number" name="ram" required>
+
+<label>SSD (GB)</label>
+<input type="number" name="ssd" required>
+
+<label>HDD (GB)</label>
+<input type="number" name="hdd" required>
+
+<label>Graphic Card (GB)</label>
+<input type="number" name="graphic" required>
+
+<label>Touchscreen</label>
+<select name="touchscreen">
+<option value="0">No</option>
+<option value="1">Yes</option>
+</select>
+
+<label>MS Office</label>
+<select name="msoffice">
+<option value="0">No</option>
+<option value="1">Yes</option>
+</select>
+
+<label>Weight</label>
+<input type="number" name="weight" required>
+
+<button type="submit">Predict Price</button>
+
+</form>
+
+<h3>Predicted Price : {{ prediction }}</h3>
+
+</div>
+
+</body>
+</html>
